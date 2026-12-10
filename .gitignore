@@ -1,0 +1,21 @@
+# Python 与虚拟环境
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.idea/
+
+# 大模型权重与数据集（严禁传上 GitHub）
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.gguf
+models/
+checkpoints/
+data/private/
+
+# 个人记忆与 API 密钥（严禁泄露）
+.env
+memory.json
+*.key
