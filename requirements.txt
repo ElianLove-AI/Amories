@@ -1,0 +1,17 @@
+# ElianLove AI × Amoris 核心依赖清单（Python 3.11 / RTX 4060）
+# 注意：PyTorch CUDA 版本请先按官方索引单独安装，例如：
+# pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu124
+
+transformers>=4.45.0
+peft>=0.13.0
+accelerate>=1.0.0
+bitsandbytes>=0.44.0
+safetensors>=0.4.5
+huggingface_hub>=0.25.0
+numpy>=1.26.0
+pillow>=10.0.0
+pydantic>=2.8.0
+PyYAML>=6.0.0
+rich>=13.7.0
+tqdm>=4.66.0
+psutil>=6.0.0
