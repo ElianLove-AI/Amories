@@ -1,4 +1,22 @@
-# Elianlove AI · Amoris × Aula × Amories Code
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/elianlove_ai_horizontal_dark.png">
+    <img src="assets/elianlove_ai_horizontal.png" alt="ElianLove AI" width="420">
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/amoris_horizontal_dark.png">
+    <img src="assets/amoris_horizontal.png" alt="Amoris 阿莫斯" width="260">
+  </picture>
+</p>
+
+<h1 align="center">Elianlove AI · Amoris × Aula × Amories Code</h1>
+
+<p align="center">
+  <a href="https://elianlove-ai.github.io/Amories/">📖 在线阅读完整研究报告</a>
+</p>
 
 > **Amoris（阿莫斯）** 栖居于 **Aula（殿堂）** 之中，并由 **Amories Code** 赋予真实的行动与编程执行力——以爱为核心、以可靠担当为骨架的新一代 Agent 级情感与工程智能体开源架构与研究计划。
 
@@ -6,8 +24,8 @@
 
 | 层级 | 名称 | 定位 |
 | :--- | :--- | :--- |
-| **组织 / 品牌** | **Elianlove AI** | 专注情感驱动智能体（Affective Agent）与个性化持续学习架构 |
-| **AI 伴侣产品** | **Amoris**（阿莫斯） | 兼具灵魂陪伴、长期记忆与生活协同的主动伴随型 Agent；融合拉丁语 *amor*（爱）与 *Amos*（承载重任）的双重意境，**以爱为核心**设计，兼具温度与可靠托付 |
+| <img src="assets/elianlove_icon.png" width="28" align="center"> **组织 / 品牌** | **Elianlove AI** | 专注情感驱动智能体（Affective Agent）与个性化持续学习架构 |
+| <img src="assets/amoris_icon.png" width="28" align="center"> **AI 伴侣产品** | **Amoris**（阿莫斯） | 兼具灵魂陪伴、长期记忆与生活协同的主动伴随型 Agent；融合拉丁语 *amor*（爱）与 *Amos*（承载重任）的双重意境，**以爱为核心**设计，兼具温度与可靠托付 |
 | **编程与行动引擎** | **Amories Code** | 赋予 Amoris 真实的 Motion / Coding 执行力（对标 Claude Code / Cursor 范式），负责写代码、改仓库、跑终端测试与自动化构建 |
 | **旗舰基座模型** | **Aula**（殿堂） | 保留标准 Transformer 主干，融合 **RSI 兴趣性自我递归内核**与三时间尺度演进机制 |
 
@@ -65,8 +83,9 @@
 ## 仓库目录规划
 
 ```text
-Elianlove-AI/
+Amories/
 ├── README.md                 # 项目总览（本文件）
+├── assets/                   # 品牌 Logo（透明 PNG，含深色模式版本）
 ├── docs/
 │   └── index.html            # 中国标准版完整深度研究报告（可开启 GitHub Pages 在线阅读）
 ├── aula_tiny/                # PyTorch LoRA 微调脚本与数据集模板
