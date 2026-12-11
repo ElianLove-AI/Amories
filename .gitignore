@@ -23,6 +23,8 @@ memory.json
 
 # 核心未开源模块与内部交接文档（仅留本地，不上传公开仓库）
 amoris_core/*.py
-amories_code/*.py
+amoris_code/*.py
 aula_tiny/train_lora.py
+aula_tiny/train_monitor.py
 docs/ANTIGRAVITY_HANDOFF.md
+training_reports/
