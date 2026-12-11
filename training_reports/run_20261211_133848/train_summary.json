@@ -1,0 +1,19 @@
+{
+  "model": "D:\\Projects\\Elianlove-AI\\models\\Qwen3-8B",
+  "data": "D:\\Projects\\Elianlove-AI\\data\\private\\amoris_train.jsonl",
+  "num_samples": 130,
+  "epochs": 3,
+  "learning_rate": 0.0001,
+  "lora_r": 8,
+  "resume": false,
+  "no_early_stop": false,
+  "run_id": "run_20261211_133848",
+  "finished_at": "2026-12-11T13:49:03",
+  "probe_val_acc": 1.0,
+  "final_step": 90,
+  "final_loss": 1.6628,
+  "final_logit_entropy": 5.6925,
+  "final_dominant_emotion": "温暖共鸣 (Empathy)",
+  "adapter_dir": "D:\\Projects\\Elianlove-AI\\checkpoints\\aula-lora-v0.1",
+  "probe_weights": "D:\\Projects\\Elianlove-AI\\checkpoints\\aula-lora-v0.1\\emotion_probe.pt"
+}

@@ -27,4 +27,4 @@ amoris_code/*.py
 aula_tiny/train_lora.py
 aula_tiny/train_monitor.py
 docs/ANTIGRAVITY_HANDOFF.md
-training_reports/
+training_reports/live_status.json

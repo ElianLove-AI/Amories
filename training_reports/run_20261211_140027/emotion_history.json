@@ -1,0 +1,53 @@
+[
+  {
+    "step": 0,
+    "epoch": 0.0,
+    "loss": 0.0,
+    "grad_norm": 0.0,
+    "curiosity": 0.2956,
+    "caution": 0.1776,
+    "empathy": 0.3858,
+    "confidence": 0.1146,
+    "curiosity_std": 0.4065,
+    "caution_std": 0.3642,
+    "empathy_std": 0.4458,
+    "confidence_std": 0.2419,
+    "logit_entropy": 5.0047,
+    "top1_prob": 0.1566,
+    "dominant_emotion": "温暖共鸣 (Empathy)"
+  },
+  {
+    "step": 10,
+    "epoch": 0.31,
+    "loss": 0.7562,
+    "grad_norm": 4.0266,
+    "curiosity": 0.3007,
+    "caution": 0.1741,
+    "empathy": 0.3951,
+    "confidence": 0.1098,
+    "curiosity_std": 0.4112,
+    "caution_std": 0.3645,
+    "empathy_std": 0.4442,
+    "confidence_std": 0.2304,
+    "logit_entropy": 4.929,
+    "top1_prob": 0.1513,
+    "dominant_emotion": "温暖共鸣 (Empathy)"
+  },
+  {
+    "step": 20,
+    "epoch": 0.62,
+    "loss": 0.8924,
+    "grad_norm": 4.9225,
+    "curiosity": 0.3051,
+    "caution": 0.173,
+    "empathy": 0.3991,
+    "confidence": 0.1062,
+    "curiosity_std": 0.4152,
+    "caution_std": 0.3643,
+    "empathy_std": 0.4438,
+    "confidence_std": 0.2236,
+    "logit_entropy": 4.9541,
+    "top1_prob": 0.1514,
+    "dominant_emotion": "温暖共鸣 (Empathy)"
+  }
+]

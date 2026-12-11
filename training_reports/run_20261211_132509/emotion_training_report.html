@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Amoris-Aula V0.1 · 真实深度学习隐状态情绪报告</title>
+<style>
+  :root { --bg:#0b0d17; --card:rgba(255,255,255,0.06); --border:rgba(255,255,255,0.12); --text:#eef2ff; --muted:#94a3b8; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; background:radial-gradient(circle at 20% 0%,#1f1638,#0b0d17 60%); color:var(--text); min-height:100vh; padding:28px; }
+  .wrap { max-width:1040px; margin:0 auto; }
+  .hero { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:24px 28px; backdrop-filter:blur(14px); margin-bottom:20px; }
+  h1 { margin:0 0 6px; font-size:24px; background:linear-gradient(90deg,#f9a8d4,#93c5fd,#fcd34d); -webkit-background-clip:text; color:transparent; }
+  .motto { color:#fbcfe8; font-size:14px; margin:6px 0 0; }
+  .badge { display:inline-block; margin-top:8px; padding:3px 10px; border-radius:999px; font-size:12px; background:rgba(56,189,248,0.15); border:1px solid rgba(56,189,248,0.35); color:#7dd3fc; }
+  .grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:20px; }
+  .stat { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:16px; }
+  .stat .label { color:var(--muted); font-size:12px; }
+  .stat .val { font-size:22px; font-weight:700; margin-top:6px; }
+  .stat .sub { color:var(--muted); font-size:11px; margin-top:4px; }
+  .chart-card { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:20px 24px; margin-bottom:20px; }
+  .chart-title { font-size:15px; font-weight:600; margin:0 0 12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+  canvas { width:100%; height:260px; display:block; }
+  .legend { display:flex; gap:14px; flex-wrap:wrap; font-size:12px; color:var(--muted); }
+  .dot { width:10px; height:10px; border-radius:50%; display:inline-block; margin-right:6px; vertical-align:middle; }
+  .footer { text-align:center; color:var(--muted); font-size:12px; margin-top:16px; }
+  @media (max-width:720px) { .grid { grid-template-columns:repeat(2,1fr); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>Amoris-Aula V0.1 · 真实深度探针情绪可视化报告</h1>
+    <div style="color:var(--muted);font-size:13px;">数据源：Transformer 最后一层隐状态（hidden_states[-1]）→ PyTorch EmotionProbeNet（2层MLP）实测统计 · 零虚假公式</div>
+    <span class="badge">✅ 训练已完成 | 深度探针留出验证准确率：100% | 最终主导态：温暖共鸣 (Empathy)</span>
+    <p class="motto">愿爱与幸运常伴你左右 Wish love and lucky always accompany you!</p>
+  </div>
+
+  <div class="grid">
+    <div class="stat"><div class="label">最终训练 Loss</div><div class="val" style="color:#fcd34d;">0.0009</div><div class="sub">Step 50 (Epoch 2.00)</div></div>
+    <div class="stat"><div class="label">词表真实香农熵</div><div class="val" style="color:#38bdf8;">2.79</div><div class="sub">Top-1 置信概率 0.38</div></div>
+    <div class="stat"><div class="label">真实共鸣 Empathy</div><div class="val" style="color:#f472b6;">0.412</div><div class="sub">± 0.446 (评估集统计)</div></div>
+    <div class="stat"><div class="label">真实把握 Confidence</div><div class="val" style="color:#4ade80;">0.066</div><div class="sub">± 0.136 (评估集统计)</div></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <span>EmotionProbeNet 实测 4 维隐状态情绪概率（Step 0 基准 → 微调演化）</span>
+      <div class="legend">
+        <span><i class="dot" style="background:#38bdf8"></i>好奇 Curiosity</span>
+        <span><i class="dot" style="background:#facc15"></i>谨慎 Caution</span>
+        <span><i class="dot" style="background:#f472b6"></i>共鸣 Empathy</span>
+        <span><i class="dot" style="background:#4ade80"></i>把握 Confidence</span>
+      </div>
+    </div>
+    <canvas id="emotionCanvas" width="960" height="260"></canvas>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <span>真实训练 Loss &amp; 输出 Logits 香农熵</span>
+      <div class="legend">
+        <span><i class="dot" style="background:#fb923c"></i>Training Loss</span>
+        <span><i class="dot" style="background:#a78bfa"></i>Logit Shannon Entropy</span>
+      </div>
+    </div>
+    <canvas id="lossCanvas" width="960" height="240"></canvas>
+  </div>
+
+  <div class="footer">Amoris-Aula V0.1 真实神经网络遥测可视化 · 本地离线生成（遵循 GB 45438 标识规范）</div>
+</div>
+<script>
+const HISTORY = [{"step": 0, "epoch": 0.0, "loss": 0.0, "grad_norm": 0.0, "curiosity": 0.2912, "caution": 0.1784, "empathy": 0.4213, "confidence": 0.0648, "curiosity_std": 0.4, "caution_std": 0.3632, "empathy_std": 0.4474, "confidence_std": 0.1341, "logit_entropy": 3.0203, "top1_prob": 0.3544, "dominant_emotion": "温暖共鸣 (Empathy)"}, {"step": 10, "epoch": 0.4, "loss": 0.0021, "grad_norm": 0.6442, "curiosity": 0.2971, "caution": 0.1766, "empathy": 0.4278, "confidence": 0.0586, "curiosity_std": 0.4054, "caution_std": 0.3637, "empathy_std": 0.4491, "confidence_std": 0.1205, "logit_entropy": 2.6988, "top1_prob": 0.4098, "dominant_emotion": "温暖共鸣 (Empathy)"}, {"step": 20, "epoch": 0.8, "loss": 0.0031, "grad_norm": 0.0443, "curiosity": 0.3049, "caution": 0.1759, "empathy": 0.4169, "confidence": 0.061, "curiosity_std": 0.412, "caution_std": 0.3641, "empathy_std": 0.4465, "confidence_std": 0.1256, "logit_entropy": 2.6356, "top1_prob": 0.4145, "dominant_emotion": "温暖共鸣 (Empathy)"}, {"step": 30, "epoch": 1.2, "loss": 0.0053, "grad_norm": 0.0095, "curiosity": 0.303, "caution": 0.1766, "empathy": 0.4148, "confidence": 0.0637, "curiosity_std": 0.4103, "caution_std": 0.364, "empathy_std": 0.4462, "confidence_std": 0.1316, "logit_entropy": 2.7532, "top1_prob": 0.3835, "dominant_emotion": "温暖共鸣 (Empathy)"}, {"step": 40, "epoch": 1.6, "loss": 0.0008, "grad_norm": 0.0197, "curiosity": 0.3013, "caution": 0.1771, "empathy": 0.4114, "confidence": 0.0668, "curiosity_std": 0.4085, "caution_std": 0.364, "empathy_std": 0.4457, "confidence_std": 0.1385, "logit_entropy": 2.7946, "top1_prob": 0.3706, "dominant_emotion": "温暖共鸣 (Empathy)"}, {"step": 50, "epoch": 2.0, "loss": 0.0009, "grad_norm": 0.0138, "curiosity": 0.3015, "caution": 0.1769, "empathy": 0.4116, "confidence": 0.0658, "curiosity_std": 0.4087, "caution_std": 0.364, "empathy_std": 0.4457, "confidence_std": 0.1362, "logit_entropy": 2.7871, "top1_prob": 0.3763, "dominant_emotion": "温暖共鸣 (Empathy)"}];
+const LOSS_ROWS = [{"step": 10, "epoch": 0.4, "loss": 0.0021, "grad_norm": 0.6442, "curiosity": 0.2971, "caution": 0.1766, "empathy": 0.4278, "confidence": 0.0586, "curiosity_std": 0.4054, "caution_std": 0.3637, "empathy_std": 0.4491, "confidence_std": 0.1205, "logit_entropy": 2.6988, "top1_prob": 0.4098, "dominant_emotion": "温暖共鸣 (Empathy)"}, {"step": 20, "epoch": 0.8, "loss": 0.0031, "grad_norm": 0.0443, "curiosity": 0.3049, "caution": 0.1759, "empathy": 0.4169, "confidence": 0.061, "curiosity_std": 0.412, "caution_std": 0.3641, "empathy_std": 0.4465, "confidence_std": 0.1256, "logit_entropy": 2.6356, "top1_prob": 0.4145, "dominant_emotion": "温暖共鸣 (Empathy)"}, {"step": 30, "epoch": 1.2, "loss": 0.0053, "grad_norm": 0.0095, "curiosity": 0.303, "caution": 0.1766, "empathy": 0.4148, "confidence": 0.0637, "curiosity_std": 0.4103, "caution_std": 0.364, "empathy_std": 0.4462, "confidence_std": 0.1316, "logit_entropy": 2.7532, "top1_prob": 0.3835, "dominant_emotion": "温暖共鸣 (Empathy)"}, {"step": 40, "epoch": 1.6, "loss": 0.0008, "grad_norm": 0.0197, "curiosity": 0.3013, "caution": 0.1771, "empathy": 0.4114, "confidence": 0.0668, "curiosity_std": 0.4085, "caution_std": 0.364, "empathy_std": 0.4457, "confidence_std": 0.1385, "logit_entropy": 2.7946, "top1_prob": 0.3706, "dominant_emotion": "温暖共鸣 (Empathy)"}, {"step": 50, "epoch": 2.0, "loss": 0.0009, "grad_norm": 0.0138, "curiosity": 0.3015, "caution": 0.1769, "empathy": 0.4116, "confidence": 0.0658, "curiosity_std": 0.4087, "caution_std": 0.364, "empathy_std": 0.4457, "confidence_std": 0.1362, "logit_entropy": 2.7871, "top1_prob": 0.3763, "dominant_emotion": "温暖共鸣 (Empathy)"}];
+function drawSeries(canvasId, rows, seriesList, yMin, yMax) {
+  const c = document.getElementById(canvasId);
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height, pad = {l:48, r:20, t:16, b:32};
+  ctx.clearRect(0, 0, W, H);
+  ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '12px sans-serif';
+  for (let i = 0; i <= 4; i++) {
+    const y = pad.t + (H - pad.t - pad.b) * (i / 4);
+    const val = (yMax - (yMax - yMin) * (i / 4)).toFixed(2);
+    ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(W - pad.r, y); ctx.stroke();
+    ctx.fillText(val, 6, y + 4);
+  }
+  const n = rows.length;
+  if (!n) return;
+  const xAt = idx => pad.l + (n === 1 ? (W - pad.l - pad.r)/2 : (W - pad.l - pad.r) * (idx / (n - 1)));
+  const yAt = val => pad.t + (H - pad.t - pad.b) * (1 - (val - yMin) / Math.max(yMax - yMin, 1e-6));
+  seriesList.forEach(s => {
+    ctx.strokeStyle = s.color;
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    rows.forEach((row, idx) => {
+      const x = xAt(idx), y = yAt(row[s.key]);
+      if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+    ctx.fillStyle = s.color;
+    rows.forEach((row, idx) => {
+      ctx.beginPath(); ctx.arc(xAt(idx), yAt(row[s.key]), 3.5, 0, Math.PI * 2); ctx.fill();
+    });
+  });
+  ctx.fillStyle = '#94a3b8';
+  const stepStride = Math.max(1, Math.ceil(n / 8));
+  rows.forEach((row, idx) => {
+    if (idx % stepStride === 0 || idx === n - 1) {
+      ctx.fillText('S' + row.step, xAt(idx) - 10, H - 10);
+    }
+  });
+}
+drawSeries('emotionCanvas', HISTORY, [
+  {key:'curiosity', color:'#38bdf8'},
+  {key:'caution', color:'#facc15'},
+  {key:'empathy', color:'#f472b6'},
+  {key:'confidence', color:'#4ade80'}
+], 0, 1);
+const maxY = Math.max(...LOSS_ROWS.map(x => Math.max(x.loss, x.logit_entropy)), 1.0) * 1.1;
+drawSeries('lossCanvas', LOSS_ROWS, [
+  {key:'loss', color:'#fb923c'},
+  {key:'logit_entropy', color:'#a78bfa'}
+], 0, maxY);
+</script>
+</body>
+</html>
